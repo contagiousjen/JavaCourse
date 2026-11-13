@@ -1,4 +1,5 @@
 import Model.University;
+import collections.CollectionExperiments;
 
 public class Main {
     private Main() {}
@@ -8,5 +9,6 @@ public class Main {
         View view = new View();
         Controller controller = new Controller(university, view);
         controller.run();
+        new CollectionExperiments(view).run();
     }
 }

@@ -39,8 +39,17 @@ public class UniversityDataHelper {
             "Финансы", "Логистика", "Микробиология", "Астрофизика", "Политология"
     };
 
-    private final Random random = new Random(42);
-    private final NamePool names = new NamePool(random);
+    private final Random random;
+    private final NamePool names;
+
+    public UniversityDataHelper() {
+        this(new Random(42));
+    }
+
+    public UniversityDataHelper(Random random) {
+        this.random = random;
+        this.names = new NamePool(random);
+    }
 
     public static class UniversityData {
         public final List<Institute> institutes;
@@ -71,6 +80,66 @@ public class UniversityDataHelper {
         List<Parent> parents = new ArrayList<>();
         createStudentsWithParents(students, parents);
         assignGrades(students, disciplines);
+        return new UniversityData(institutes, professors, disciplines, students, parents);
+    }
+
+    public UniversityData createMinimal() {
+        List<Institute> institutes = new ArrayList<>();
+        Institute institute = new Institute(
+                INSTITUTE_NAMES[random.nextInt(INSTITUTE_NAMES.length)]
+                        + " №" + (1 + random.nextInt(90)));
+        institutes.add(institute);
+
+        NamePool.PersonName professorName = names.randomPerson(names.randomSex());
+        Professor professor = new Professor(
+                professorName.firstName,
+                professorName.middleName,
+                professorName.lastName,
+                date(1960 + random.nextInt(25), 1 + random.nextInt(12), 1 + random.nextInt(28)),
+                professorName.sex,
+                institute);
+        institute.registerProfessor(professor);
+        List<Professor> professors = new ArrayList<>();
+        professors.add(professor);
+
+        int course = 1 + random.nextInt(COURSES);
+        String disciplineName = DISCIPLINE_STEMS[random.nextInt(DISCIPLINE_STEMS.length)]
+                + " (" + course + " курс)";
+        Discipline discipline = new Discipline(disciplineName, 2 + random.nextInt(4), course, professor);
+        professor.addDiscipline(discipline);
+        List<Discipline> disciplines = new ArrayList<>();
+        disciplines.add(discipline);
+
+        List<Student> students = new ArrayList<>();
+        List<Parent> parents = new ArrayList<>();
+        int surnameIndex = names.randomSurnameIndex();
+        NamePool.PersonName studentName = names.randomPersonWithSurname(names.randomSex(), surnameIndex);
+        Student student = new Student(
+                studentName.firstName,
+                studentName.middleName,
+                studentName.lastName,
+                date(1998 + random.nextInt(8), 1 + random.nextInt(12), 1 + random.nextInt(28)),
+                studentName.sex,
+                course,
+                new StudyGroup(course, 1 + random.nextInt(GROUPS_PER_COURSE)));
+        students.add(student);
+
+        NamePool.PersonName parentName = names.randomPersonWithSurname(names.randomSex(), surnameIndex);
+        Parent parent = new Parent(
+                parentName.firstName,
+                parentName.middleName,
+                parentName.lastName,
+                date(1970 + random.nextInt(15), 1 + random.nextInt(12), 1 + random.nextInt(28)),
+                parentName.sex,
+                new Student[]{student});
+        student.setParent(parent);
+        parents.add(parent);
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(2024, Calendar.SEPTEMBER, 1 + random.nextInt(20), 0, 0, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        professor.gradeStudent(student, discipline, 2 + random.nextInt(4), calendar.getTime());
+
         return new UniversityData(institutes, professors, disciplines, students, parents);
     }
 

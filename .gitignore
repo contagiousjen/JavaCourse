@@ -4,6 +4,7 @@
 !.idea/modules.xml
 !.idea/compiler.xml
 !.idea/encodings.xml
+!.idea/jdk.table.xml
 !.idea/vcs.xml
 !.idea/*.xml
 !**/*.iml

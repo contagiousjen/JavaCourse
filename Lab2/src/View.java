@@ -6,11 +6,12 @@ import Model.Professor;
 import Model.ReportRow;
 import Model.Student;
 import Model.University;
+import collections.CollectionExperiments;
 
 import java.text.SimpleDateFormat;
 import java.util.List;
 
-public class View {
+public class View implements CollectionExperiments.ViewAdapter {
     private static final int REPORT_ROW_LIMIT = 25;
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yyyy");
 
@@ -166,6 +167,28 @@ public class View {
                 grade.getDiscipline().getName(),
                 grade.getValue(),
                 dateFormat.format(grade.getDate()));
+    }
+
+    @Override
+    public void showCollectionHeader(String logDir) {
+        System.out.println("=== Лабораторная №3: коллекции University (ArrayList и LinkedList) ===\n");
+        System.out.println("Каталог логов: " + logDir);
+        System.out.println();
+    }
+
+    @Override
+    public void showCollectionRun(String collectionName, int size) {
+        System.out.printf("Прогон %s, N=%d ...%n", collectionName, size);
+    }
+
+    @Override
+    public void showCollectionLogWritten(String path, int errorCount) {
+        System.out.printf("  записан %s (ошибок: %d)%n", path, errorCount);
+    }
+
+    @Override
+    public void showCollectionDone(int logCount) {
+        System.out.printf("%nГотово логов операций: %d%n", logCount);
     }
 
     private static String statusLabel(ParentStatus status) {

@@ -16,7 +16,11 @@ public class University {
     private final PerformanceReportService reports = new PerformanceReportService();
 
     public University() {
-        data = new UniversityDataHelper().create();
+        this(new UniversityDataHelper().create());
+    }
+
+    public University(UniversityDataHelper.UniversityData data) {
+        this.data = data;
     }
 
     public int getStudentCount() {
